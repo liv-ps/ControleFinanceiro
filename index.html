@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Cabeçalho Superior -->
+    <header class="top-bar">
+      <div class="month-selector">
+        <button id="prev-month" aria-label="Mês anterior">&#9664;</button>
+        <h2 id="current-month-display">Dezembro 2026</h2>
+        <button id="next-month" aria-label="Próximo mês">&#9654;</button>
+      </div>
+
+      <!-- Menu 3 Pontos -->
+      <div class="menu-container">
+        <button id="menu-btn" aria-label="Opções">&#8942;</button>
+        <div id="dropdown-menu" class="dropdown hidden">
+          <button id="btn-manage-items">Apagar itens do mês</button>
+          <button id="btn-clear-month" class="danger">Apagar mês atual</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Abas de Navegação -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="fixos">Gastos Fixos</button>
+      <button class="tab-btn" data-tab="variaveis">Gastos Variáveis</button>
+      <button class="tab-btn" data-tab="dividas">Dívidas</button>
+      <button class="tab-btn" data-tab="entradas">Entradas</button>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="content">
+      <div class="tab-summary">
+        <span id="tab-title">Total em Gastos Fixos:</span>
+        <strong id="tab-total">R$ 0,00</strong>
+      </div>
+
+      <ul id="items-list" class="items-list">
+        <!-- Itens inseridos via JS -->
+      </ul>
+    </main>
+
+    <!-- Botão Flutuante (+) -->
+    <button id="add-btn" class="fab" aria-label="Adicionar lançamento">+</button>
+
+    <!-- Rodapé com Saldo Final -->
+    <footer class="bottom-bar">
+      <span>Saldo Final:</span>
+      <strong id="final-balance">R$ 0,00</strong>
+    </footer>
+  </div>
+
+  <!-- Modal para Adicionar Nome ou Valor Separadamente -->
+  <div id="add-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Novo Lançamento</h3>
+      <form id="add-form">
+        <label>
+          Categoria (Aba):
+          <select id="item-category" required>
+            <option value="fixos">Gastos Fixos</option>
+            <option value="variaveis">Gastos Variáveis</option>
+            <option value="dividas">Dívidas</option>
+            <option value="entradas">Entradas</option>
+          </select>
+        </label>
+
+        <div class="split-inputs">
+          <label>
+            Nome do Lançamento (Opcional):
+            <input type="text" id="item-desc" placeholder="Ex: Aluguel, Mercado...">
+          </label>
+          <label>
+            Valor em R$ (Opcional):
+            <input type="number" id="item-amount" step="0.01" min="0" placeholder="0,00">
+          </label>
+        </div>
+        <p class="hint">Você pode inserir só o nome agora e digitar ou editar o valor direto na lista depois.</p>
+
+        <div class="modal-actions">
+          <button type="button" id="close-add-modal">Cancelar</button>
+          <button type="submit" class="primary">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Apagar Itens -->
+  <div id="delete-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Gerenciar / Apagar Itens</h3>
+      <p class="subtitle">Selecione o item que deseja excluir neste mês:</p>
+      <ul id="delete-items-list" class="delete-list"></ul>
+      <div class="modal-actions">
+        <button type="button" id="close-delete-modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
